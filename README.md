@@ -72,3 +72,5 @@ just test      # bun test, against a fake OpenAI: no network, no real key
 just check     # the server file builds
 just serve     # PORT=47902 OPENAI_API_KEY=... bun serve.ts
 ```
+
+Versioning: CalVer `yy.m.d-alpha.HMM`, `just calver` to bump.
