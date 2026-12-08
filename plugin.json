@@ -1,0 +1,18 @@
+{
+  "name": "arra-embed-openai",
+  "version": "0.1.0",
+  "entry": "serve.ts",
+  "description": "Embedding service for arra-oracle: serves the embedder contract over OpenAI's embeddings API. The key is OPENAI_API_KEY in the plugin's environment, never in config.",
+  "server": { "command": "bun", "args": ["serve.ts"], "healthPath": "/health", "autostart": true },
+  "embedder": { "contract": 1, "models": [{ "name": "text-embedding-3-small", "dimensions": 1536 }] },
+  "config": { "model": "text-embedding-3-small" },
+  "configSchema": {
+    "type": "object",
+    "properties": {
+      "model": { "type": "string" },
+      "dimensions": { "type": "integer" },
+      "baseUrl": { "type": "string" }
+    },
+    "additionalProperties": false
+  }
+}
